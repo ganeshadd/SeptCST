@@ -35,7 +35,7 @@ print(f"Total number of chunks:{len(chunks)}")
 embeddings = OllamaEmbeddings(model="nomic-embed-text")
 
 ## 5. Vector DB
-vectorstore =Chroma.from_documents(documents=chunks,embedding=embeddings,persist_directory="/rag_demo")
+vectorstore =Chroma.from_documents(documents=chunks,embedding=embeddings,persist_directory="./rag_demo")
 retriever=vectorstore.as_retriever(search_kwargs={"k":2})
 print("Vector DB created")
 
